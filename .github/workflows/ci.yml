@@ -23,6 +23,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test -- --run
       - run: npm run build
+      - run: docker build --tag inventory-frontend:ci .
 
   backend:
     runs-on: ubuntu-latest
@@ -41,3 +42,4 @@ jobs:
       - run: npm run prisma:generate
       - run: npm test -- --runInBand
       - run: npm run build
+      - run: docker build --tag inventory-backend:ci .

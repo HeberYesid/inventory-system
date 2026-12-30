@@ -27,7 +27,7 @@ El sistema controla existencias por peso. Al registrar una venta, el servicio ac
 ## 📋 Requisitos Previos
 
 - Docker & Docker Compose
-- Node.js 18+ (para desarrollo local)
+- Node.js 24.15 o posterior de la rama 24 (para desarrollo local)
 - npm o yarn
 
 ## 🛠️ Instalación y Configuración
