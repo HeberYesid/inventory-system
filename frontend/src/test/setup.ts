@@ -1,6 +1,10 @@
+import type {} from 'vitest/jsdom';
 import { expect, afterEach, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 import * as matchers from '@testing-library/jest-dom/matchers';
+
+// Use jsdom storage instead of Node's process-wide storage.
+vi.stubGlobal('localStorage', jsdom.window.localStorage);
 
 // Extend Vitest's expect with jest-dom matchers
 expect.extend(matchers);
