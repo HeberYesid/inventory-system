@@ -4,6 +4,14 @@
 
 A full-stack application that tracks stock by weight. When a sale is recorded, the API deducts the weight sold and stores the new balance in the product's stock ledger, called *kárdex* in the interface.
 
+## Visual demo
+
+The recording shows the React interface with synthetic data served by a mocked API. It opens the stock dashboard and filters the ledger to show one product's incoming stock, outgoing stock and balance.
+
+![Stock dashboard with synthetic data](docs/demo/dashboard.png)
+
+[Watch the short video (WebM)](https://raw.githubusercontent.com/HeberYesid/inventory-system/main/docs/demo/walkthrough.webm) · [View the stock ledger screenshot](docs/demo/kardex.png)
+
 ## Architecture
 
 - [React and TypeScript interface](frontend/src/pages/SalesPage.tsx) for recording purchases and sales and checking stock.

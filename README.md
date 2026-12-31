@@ -4,6 +4,14 @@
 
 Aplicación full stack para controlar existencias por peso. Al registrar una venta, la API descuenta los kilos y guarda el saldo resultante en el kárdex, el historial de movimientos por producto.
 
+## Demo visual
+
+La grabación muestra la interfaz de React con datos ficticios servidos por una API simulada. Recorre el panel de existencias y filtra el kárdex para ver la entrada, la salida y el saldo de un producto.
+
+![Panel de existencias con datos ficticios](docs/demo/dashboard.png)
+
+[Ver video corto (WebM)](https://raw.githubusercontent.com/HeberYesid/inventory-system/main/docs/demo/walkthrough.webm) · [Ver captura del kárdex](docs/demo/kardex.png)
+
 ## Arquitectura
 
 - [Interfaz React y TypeScript](frontend/src/pages/SalesPage.tsx) para registrar compras y ventas y consultar existencias.
