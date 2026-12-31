@@ -49,7 +49,7 @@ npm run dev
 | `backend/` | `npm run prisma:generate`, `npm test -- --runInBand` and `npm run build` |
 | `backend/` with a migrated and seeded test database | `npm run test:e2e -- --runInBand` |
 
-[GitHub Actions](.github/workflows/ci.yml) runs tests, builds both apps and builds their Docker images on PRs and pushes to `main`. The backend runs its E2E tests against a temporary PostgreSQL instance. The [E2E suite](backend/test/app.e2e-spec.ts) writes test purchases.
+[GitHub Actions](.github/workflows/ci.yml) runs tests, builds both apps and builds their Docker images on PRs and pushes to `main`. The backend runs its E2E tests against a temporary PostgreSQL instance. The [E2E suite](backend/test/app.e2e-spec.ts) checks sales and purchases and writes their test stock movements.
 
 ## Current scope
 

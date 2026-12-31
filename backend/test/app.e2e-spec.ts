@@ -67,6 +67,45 @@ describe('AppController (e2e)', () => {
     });
   });
 
+  describe('Sale and stock ledger', () => {
+    it('deducts sold weight and records the resulting balance', async () => {
+      const authorization = `Bearer ${authToken}`;
+      const products = await request(app.getHttpServer())
+        .get('/api/products')
+        .set('Authorization', authorization)
+        .expect(200);
+      const product = products.body.find(({ name }) => name === 'Arroz Blanco Premium');
+      expect(product).toBeDefined();
+
+      const kilos = 2.5;
+      const unitPrice = 3000;
+      const expectedBalance = Number(product.stockKilos) - kilos;
+      const sale = await request(app.getHttpServer())
+        .post('/api/sales')
+        .set('Authorization', authorization)
+        .send({ items: [{ productId: product.id, kilos, unitPrice }] })
+        .expect(201);
+      expect(Number(sale.body.total)).toBe(7500);
+
+      const updated = await request(app.getHttpServer())
+        .get(`/api/products/${product.id}`)
+        .set('Authorization', authorization)
+        .expect(200);
+      expect(Number(updated.body.stockKilos)).toBe(expectedBalance);
+
+      const ledger = await request(app.getHttpServer())
+        .get('/api/kardex')
+        .query({ product_id: product.id })
+        .set('Authorization', authorization)
+        .expect(200);
+      const reference = `SALE-${sale.body.id}`;
+      const entry = ledger.body.find((movement) => movement.reference === reference);
+      expect(entry).toEqual(expect.objectContaining({ productId: product.id, type: 'OUT' }));
+      expect(Number(entry.kilos)).toBe(kilos);
+      expect(Number(entry.balanceAfter)).toBe(expectedBalance);
+    });
+  });
+
   describe('Purchase Flow', () => {
     it('should create a purchase and update stock', async () => {
       // Get initial product

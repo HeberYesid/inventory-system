@@ -49,7 +49,7 @@ npm run dev
 | `backend/` | `npm run prisma:generate`, `npm test -- --runInBand` y `npm run build` |
 | `backend/` con PostgreSQL de pruebas migrado y sembrado | `npm run test:e2e -- --runInBand` |
 
-[GitHub Actions](.github/workflows/ci.yml) ejecuta las pruebas, compila las dos aplicaciones y construye sus imágenes Docker en cada PR y push a `main`. El backend usa una base PostgreSQL temporal para las pruebas E2E. La [suite E2E](backend/test/app.e2e-spec.ts) escribe compras de prueba.
+[GitHub Actions](.github/workflows/ci.yml) ejecuta las pruebas, compila las dos aplicaciones y construye sus imágenes Docker en cada PR y push a `main`. El backend usa una base PostgreSQL temporal para las pruebas E2E. La [suite E2E](backend/test/app.e2e-spec.ts) comprueba ventas y compras y escribe sus movimientos de prueba.
 
 ## Alcance actual
 
